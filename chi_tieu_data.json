@@ -1,0 +1,1924 @@
+[
+    {
+        "thoi_gian": "30/03/2026 17:57:13",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Ăn trưa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "31/03/2026 17:58:10",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn trưa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "01/04/2026 17:58:23",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Bánh tráng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "01/04/2026 18:24:36",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa. hứa bản thân nhịn 1 tuần",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/04/2026 16:02:34",
+        "so_tien": "49,000đ",
+        "so_tien_int": 49000,
+        "danh_muc": "Khác",
+        "ghi_chu": "Mua trs cho ghệ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/04/2026 16:02:49",
+        "so_tien": "8,000đ",
+        "so_tien_int": 8000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì gói",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/04/2026 21:23:53",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "Đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/04/2026 21:24:06",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn tối",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/04/2026 23:39:08",
+        "so_tien": "22,000đ",
+        "so_tien_int": 22000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Ăn sáng bún riêu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/04/2026 23:39:18",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Giải trí",
+        "ghi_chu": "Net",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/04/2026 23:39:29",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Học tập",
+        "ghi_chu": "Photo ktra",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "04/04/2026 23:40:45",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Bún thái dở vcl",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "04/04/2026 23:40:57",
+        "so_tien": "47,000đ",
+        "so_tien_int": 47000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Trà sữa 3ly",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/04/2026 11:48:01",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "Gửi xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/04/2026 11:48:13",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "07/04/2026 11:50:16",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "súp cua",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/04/2026 11:53:54",
+        "so_tien": "2,500đ",
+        "so_tien_int": 2500,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/04/2026 11:54:23",
+        "so_tien": "24,000đ",
+        "so_tien_int": 24000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Hột vịt lộn(trung) dở",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/04/2026 12:19:46",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/04/2026 12:19:57",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/04/2026 12:20:06",
+        "so_tien": "2,500đ",
+        "so_tien_int": 2500,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/04/2026 12:20:20",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/04/2026 12:21:38",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn sáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/04/2026 12:21:51",
+        "so_tien": "56,000đ",
+        "so_tien_int": 56000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Trà sữa(clm nghiện)",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "11/04/2026 14:25:48",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn sáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/04/2026 14:26:01",
+        "so_tien": "17,000đ",
+        "so_tien_int": 17000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh mì (đêm)",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "12/04/2026 22:44:54",
+        "so_tien": "100,000đ",
+        "so_tien_int": 100000,
+        "danh_muc": "Giải trí",
+        "ghi_chu": "Tiền net(đánh giải 2)",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/04/2026 22:58:54",
+        "so_tien": "9,000đ",
+        "so_tien_int": 9000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/04/2026 22:59:11",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "gửi xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/04/2026 22:59:22",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn trưa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "14/04/2026 23:00:52",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn trưa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/04/2026 12:07:42",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Giải trí",
+        "ghi_chu": "tiền nét",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/04/2026 12:08:26",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/04/2026 12:08:39",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/04/2026 12:08:57",
+        "so_tien": "7,000đ",
+        "so_tien_int": 7000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/04/2026 12:42:42",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "gửi xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/04/2026 15:43:50",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/04/2026 15:44:10",
+        "so_tien": "9,000đ",
+        "so_tien_int": 9000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/04/2026 15:44:17",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "grab",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "17/04/2026 15:45:37",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn sáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "17/04/2026 15:45:42",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh mì",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "18/04/2026 16:01:23",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún thịt nướng ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "19/04/2026 16:05:08",
+        "so_tien": "23,000đ",
+        "so_tien_int": 23000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì trộn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "19/04/2026 16:05:29",
+        "so_tien": "3,000đ",
+        "so_tien_int": 3000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/04/2026 16:07:16",
+        "so_tien": "28,000đ",
+        "so_tien_int": 28000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm trưa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/04/2026 16:07:49",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/04/2026 16:07:55",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "22/04/2026 16:50:22",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "súp cua",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/04/2026 16:52:41",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "ăn sáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/04/2026 16:52:48",
+        "so_tien": "41,000đ",
+        "so_tien_int": 41000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/04/2026 16:53:07",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/04/2026 16:58:15",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "súp cua",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/04/2026 16:58:57",
+        "so_tien": "17,000đ",
+        "so_tien_int": 17000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh mì",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/04/2026 17:00:52",
+        "so_tien": "73,000đ",
+        "so_tien_int": 73000,
+        "danh_muc": "Khác",
+        "ghi_chu": "trà sữa cho ???(mắc vl)",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "30/04/2026 15:28:41",
+        "so_tien": "55,000đ",
+        "so_tien_int": 55000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 cái hamburger",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "01/05/2026 15:29:22",
+        "so_tien": "100,000đ",
+        "so_tien_int": 100000,
+        "danh_muc": "Giải trí",
+        "ghi_chu": "đi vũng tàu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/05/2026 15:29:44",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "1 phở 1 bún bò",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "04/05/2026 15:30:54",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "07/05/2026 15:32:44",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/05/2026 15:33:13",
+        "so_tien": "60,000đ",
+        "so_tien_int": 60000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "grab",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "11/05/2026 15:33:51",
+        "so_tien": "108,000đ",
+        "so_tien_int": 108000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "GrabUnlimited",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "11/05/2026 15:34:53",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "khoai mỡ chiên",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/05/2026 15:35:32",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh cuốn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/05/2026 18:10:15",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa+bơ già dừa non",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/05/2026 18:10:29",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/05/2026 18:10:42",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/05/2026 18:13:16",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "bơm xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/05/2026 18:13:27",
+        "so_tien": "63,000đ",
+        "so_tien_int": 63000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu mực",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "18/05/2026 20:17:28",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "nui xào bò",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "19/05/2026 20:18:10",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/05/2026 20:19:04",
+        "so_tien": "64,000đ",
+        "so_tien_int": 64000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa 3ly",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/05/2026 20:19:47",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "sinh tố bơ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/05/2026 20:20:05",
+        "so_tien": "62,000đ",
+        "so_tien_int": 62000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 bánh tacos",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "22/05/2026 20:21:39",
+        "so_tien": "39,000đ",
+        "so_tien_int": 39000,
+        "danh_muc": "Khác",
+        "ghi_chu": "tiền ship túi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/05/2026 20:22:23",
+        "so_tien": "55,000đ",
+        "so_tien_int": 55000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn 2p",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/05/2026 20:22:36",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng xe mẹ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/05/2026 20:57:36",
+        "so_tien": "3,000đ",
+        "so_tien_int": 3000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "24/05/2026 16:45:44",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/05/2026 16:46:03",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì quảng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/05/2026 16:46:16",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/05/2026 16:46:44",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh bột lọc",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/05/2026 16:47:03",
+        "so_tien": "28,000đ",
+        "so_tien_int": 28000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "27/05/2026 17:21:06",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu hoành thánh",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/05/2026 17:21:55",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "29/05/2026 17:26:01",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "30/05/2026 17:26:37",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún bò chỗ bún riêu mắc và dở vcl",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "31/05/2026 17:27:31",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "01/06/2026 17:28:53",
+        "so_tien": "28,000đ",
+        "so_tien_int": 28000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/06/2026 17:45:26",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm ba rọi chiên 30k - 10k cá độ thắng b haha",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/06/2026 17:45:48",
+        "so_tien": "32,000đ",
+        "so_tien_int": 32000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "matcha 2 ly gặp b cũ ?",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/06/2026 17:46:40",
+        "so_tien": "57,000đ",
+        "so_tien_int": 57000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 hộp bún thịt nướng, cũng ngon",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "04/06/2026 17:47:29",
+        "so_tien": "52,000đ",
+        "so_tien_int": 52000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 ly trà sữa +1 bánh tráng - ngon",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "04/06/2026 17:47:59",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/06/2026 20:28:08",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm ba rọi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/06/2026 20:28:15",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "07/06/2026 20:28:45",
+        "so_tien": "35,000đ",
+        "so_tien_int": 35000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "chụp ảnh thẻ clm mắc vcl",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/06/2026 20:29:32",
+        "so_tien": "22,000đ",
+        "so_tien_int": 22000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún riêu sáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/06/2026 20:29:39",
+        "so_tien": "1,000đ",
+        "so_tien_int": 1000,
+        "danh_muc": "Khác",
+        "ghi_chu": "cho b",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/06/2026 20:29:44",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Giải trí",
+        "ghi_chu": "net",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/06/2026 11:50:01",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì quảng 2 tô",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/06/2026 11:52:21",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trs",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/06/2026 11:55:06",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "11/06/2026 11:57:53",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm xá xíu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "12/06/2026 11:58:41",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm ba rọi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "14/06/2026 12:01:20",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/06/2026 17:11:28",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 lon bò cụng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "17/06/2026 17:12:25",
+        "so_tien": "32,000đ",
+        "so_tien_int": 32000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu tàu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "18/06/2026 17:14:31",
+        "so_tien": "55,000đ",
+        "so_tien_int": 55000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 bịch hủ tiếu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "18/06/2026 17:14:38",
+        "so_tien": "52,000đ",
+        "so_tien_int": 52000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trs",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/06/2026 20:43:39",
+        "so_tien": "50,000đ",
+        "so_tien_int": 50000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún mọc(mắc vl)",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/06/2026 20:43:46",
+        "so_tien": "7,000đ",
+        "so_tien_int": 7000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "gửi xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/06/2026 20:44:27",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "đi uống cf, nhưng lại là trà đào gói ?",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/06/2026 20:45:11",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Khác",
+        "ghi_chu": "đưa mẹ mua vé số",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/06/2026 20:45:58",
+        "so_tien": "14,000đ",
+        "so_tien_int": 14000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Ăn lẩu bò",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/06/2026 20:46:17",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "Gửi xe và cho thằng em",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "22/06/2026 16:45:46",
+        "so_tien": "68,000đ",
+        "so_tien_int": 68000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3ly cf muối chú long và 1 chai cf",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "22/06/2026 16:46:50",
+        "so_tien": "24,000đ",
+        "so_tien_int": 24000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hamburger bò trứng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "24/06/2026 16:48:53",
+        "so_tien": "35,000đ",
+        "so_tien_int": 35000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún bò",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/06/2026 16:51:07",
+        "so_tien": "25,000đ",
+        "so_tien_int": 25000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/06/2026 16:51:21",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "2 lần đi taxi hôm chủ nhật",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "25/06/2026 16:51:33",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "gửi xe",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/06/2026 16:54:14",
+        "so_tien": "22,000đ",
+        "so_tien_int": 22000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "kebab",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/06/2026 16:56:36",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/06/2026 16:56:48",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cacao latte",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/06/2026 16:57:02",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Khác",
+        "ghi_chu": "hớt tóc",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/06/2026 17:41:17",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trs chủ nhật đi đánh giải",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "29/06/2026 17:42:21",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/07/2026 17:43:14",
+        "so_tien": "120,000đ",
+        "so_tien_int": 120000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Nhậu black out =))",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "03/07/2026 17:44:33",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "chai nước bù khoáng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/07/2026 17:45:14",
+        "so_tien": "32,000đ",
+        "so_tien_int": 32000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu tàu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "07/07/2026 17:45:32",
+        "so_tien": "35,000đ",
+        "so_tien_int": 35000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 ly trà sữa toco",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/07/2026 17:46:33",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "14/07/2026 17:48:16",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cháo lòng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "14/07/2026 17:48:34",
+        "so_tien": "34,000đ",
+        "so_tien_int": 34000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2  ly cf mắc vl lại còn là cf gói clm nó lừa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "15/07/2026 13:33:25",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà chiên",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/07/2026 13:33:54",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "4 ly trà sữa dhi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "16/07/2026 13:34:07",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Súp cua",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "20/07/2026 13:35:27",
+        "so_tien": "43,000đ",
+        "so_tien_int": 43000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "4 ly trà sữa dhi vcl =)))",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "09/07/2026 13:38:41",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/07/2026 22:41:05",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "xôi ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "23/07/2026 22:41:31",
+        "so_tien": "10,000đ",
+        "so_tien_int": 10000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 cây xúc xích",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/07/2026 22:42:53",
+        "so_tien": "76,000đ",
+        "so_tien_int": 76000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 bánh cánh bột gạo 1 cơm trứng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/07/2026 13:44:46",
+        "so_tien": "43,000đ",
+        "so_tien_int": 43000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa thái",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "30/07/2026 13:45:04",
+        "so_tien": "60,000đ",
+        "so_tien_int": 60000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 hôp mì trộn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "31/07/2026 13:45:20",
+        "so_tien": "56,000đ",
+        "so_tien_int": 56000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh cuốn trứng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "31/07/2026 13:45:44",
+        "so_tien": "73,000đ",
+        "so_tien_int": 73000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa maycha",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "02/08/2026 13:45:57",
+        "so_tien": "43,000đ",
+        "so_tien_int": 43000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "4 ly dhi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "08/08/2026 13:48:11",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "07/08/2026 13:48:45",
+        "so_tien": "55,000đ",
+        "so_tien_int": 55000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly maycha thập cẩm dở vcl skip chỗ này dùm cái",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/08/2026 13:49:15",
+        "so_tien": "17,000đ",
+        "so_tien_int": 17000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "1 ly cf sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/08/2026 13:49:19",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "xôi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "11/08/2026 13:49:45",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 lon redbull",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "10/08/2026 13:49:57",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/08/2026 13:50:19",
+        "so_tien": "33,000đ",
+        "so_tien_int": 33000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bún bò",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "12/08/2026 13:50:45",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 cái hamburger kênh tân hóa dở vcl",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "06/08/2026 13:53:32",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/08/2026 13:54:07",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "tiền vay momo cho thằng mồ côi",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "13/08/2026 16:58:00",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "1 trà sữa ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "14/08/2026 16:58:12",
+        "so_tien": "10,000đ",
+        "so_tien_int": 10000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "xôi mặn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "17/08/2026 11:14:42",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hoành thánh",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "17/08/2026 11:14:52",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 hộp cháo",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "18/08/2026 16:55:11",
+        "so_tien": "64,000đ",
+        "so_tien_int": 64000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trà sữa",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "19/08/2026 16:55:45",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "grab",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/08/2026 16:56:26",
+        "so_tien": "35,000đ",
+        "so_tien_int": 35000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hoành thánh đặc biệt ",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "21/08/2026 16:56:40",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "khoai mỡ chiên",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "24/08/2026 16:58:21",
+        "so_tien": "42,000đ",
+        "so_tien_int": 42000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 ly trà sữa thái",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "26/08/2026 13:32:46",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/08/2026 13:32:59",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì xào bò trứng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/08/2026 13:33:07",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "28/08/2026 13:33:25",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh tráng trộn",
+        "loai": "chi",
+        "quy": "Thiết yếu (50%)"
+    },
+    {
+        "thoi_gian": "30/08/2026 09:32:06",
+        "so_tien": "66,000đ",
+        "so_tien_int": 66000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trà sữa 2 ce"
+    },
+    {
+        "thoi_gian": "02/09/2026 09:34:40",
+        "so_tien": "42,000đ",
+        "so_tien_int": 42000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "grab đi nhà chị Vy"
+    },
+    {
+        "thoi_gian": "03/09/2026 09:35:38",
+        "so_tien": "60,000đ",
+        "so_tien_int": 60000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 phần bún sứa"
+    },
+    {
+        "thoi_gian": "04/09/2026 09:36:28",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "Trà lipton UEL dở vcl"
+    },
+    {
+        "thoi_gian": "04/09/2026 09:36:59",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Khác",
+        "ghi_chu": "cho chị thiên lon redbull"
+    },
+    {
+        "thoi_gian": "04/09/2026 09:37:34",
+        "so_tien": "50,000đ",
+        "so_tien_int": 50000,
+        "danh_muc": "Khác",
+        "ghi_chu": "cho hyen mượn"
+    },
+    {
+        "thoi_gian": "04/09/2026 09:37:57",
+        "so_tien": "45,000đ",
+        "so_tien_int": 45000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly nước cacao ngon cực"
+    },
+    {
+        "thoi_gian": "05/09/2026 09:39:32",
+        "so_tien": "61,000đ",
+        "so_tien_int": 61000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 phần bún riêu"
+    },
+    {
+        "thoi_gian": "04/09/2026 09:42:53",
+        "so_tien": "2,500đ",
+        "so_tien_int": 2500,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g"
+    },
+    {
+        "thoi_gian": "07/09/2026 18:51:27",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh tráng"
+    },
+    {
+        "thoi_gian": "11/09/2026 18:51:51",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm ba rọi"
+    },
+    {
+        "thoi_gian": "11/09/2026 18:52:00",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng"
+    },
+    {
+        "thoi_gian": "14/09/2026 18:53:58",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Học tập",
+        "ghi_chu": "đồ án cho Thiên"
+    },
+    {
+        "thoi_gian": "14/09/2026 18:54:08",
+        "so_tien": "21,000đ",
+        "so_tien_int": 21000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa"
+    },
+    {
+        "thoi_gian": "11/09/2026 18:57:16",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh tráng"
+    },
+    {
+        "thoi_gian": "15/09/2026 12:19:24",
+        "so_tien": "65,000đ",
+        "so_tien_int": 65000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 ly trà sữa =))) im back?"
+    },
+    {
+        "thoi_gian": "18/09/2026 21:02:23",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hoành thánh"
+    },
+    {
+        "thoi_gian": "19/09/2026 21:02:52",
+        "so_tien": "54,000đ",
+        "so_tien_int": 54000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 mì trộn"
+    },
+    {
+        "thoi_gian": "21/09/2026 21:03:09",
+        "so_tien": "59,000đ",
+        "so_tien_int": 59000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "gà rán"
+    },
+    {
+        "thoi_gian": "25/09/2026 21:03:49",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "đổ xăng"
+    },
+    {
+        "thoi_gian": "26/09/2026 21:04:10",
+        "so_tien": "52,000đ",
+        "so_tien_int": 52000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa + bánh tráng"
+    },
+    {
+        "thoi_gian": "29/09/2026 21:04:56",
+        "so_tien": "54,000đ",
+        "so_tien_int": 54000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "miến gà trộn"
+    },
+    {
+        "thoi_gian": "18/09/2026 21:06:21",
+        "so_tien": "65,000đ",
+        "so_tien_int": 65000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 trà sữa maycha"
+    },
+    {
+        "thoi_gian": "06/10/2026 21:10:24",
+        "so_tien": "42,000đ",
+        "so_tien_int": 42000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 trà sữa maycha"
+    },
+    {
+        "thoi_gian": "09/10/2026 21:11:24",
+        "so_tien": "28,000đ",
+        "so_tien_int": 28000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn"
+    },
+    {
+        "thoi_gian": "10/10/2026 10:46:47",
+        "so_tien": "27,000đ",
+        "so_tien_int": 27000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "trà sữa"
+    },
+    {
+        "thoi_gian": "13/10/2026 10:47:01",
+        "so_tien": "61,000đ",
+        "so_tien_int": 61000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "4 ly maycha"
+    },
+    {
+        "thoi_gian": "16/10/2026 22:58:50",
+        "so_tien": "28,000đ",
+        "so_tien_int": 28000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm sườn"
+    },
+    {
+        "thoi_gian": "16/10/2026 22:59:18",
+        "so_tien": "24,000đ",
+        "so_tien_int": 24000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 lon bò cụng"
+    },
+    {
+        "thoi_gian": "17/10/2026 15:10:27",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng"
+    },
+    {
+        "thoi_gian": "19/10/2026 15:11:05",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 hộp bánh cuốn"
+    },
+    {
+        "thoi_gian": "19/10/2026 15:11:30",
+        "so_tien": "57,000đ",
+        "so_tien_int": 57000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 cf muối + 1 chai"
+    },
+    {
+        "thoi_gian": "21/10/2026 15:11:50",
+        "so_tien": "171,000đ",
+        "so_tien_int": 171000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "pizza sn "
+    },
+    {
+        "thoi_gian": "21/10/2026 15:12:00",
+        "so_tien": "44,000đ",
+        "so_tien_int": 44000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "1 cacao 2 trs"
+    },
+    {
+        "thoi_gian": "22/10/2026 10:44:50",
+        "so_tien": "64,000đ",
+        "so_tien_int": 64000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 cháo sườn"
+    },
+    {
+        "thoi_gian": "23/10/2026 10:45:08",
+        "so_tien": "43,000đ",
+        "so_tien_int": 43000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm cuộn burger"
+    },
+    {
+        "thoi_gian": "25/10/2026 10:45:28",
+        "so_tien": "49,000đ",
+        "so_tien_int": 49000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cacao trà sữa"
+    },
+    {
+        "thoi_gian": "25/10/2026 23:43:43",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu"
+    },
+    {
+        "thoi_gian": "26/10/2026 23:44:31",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "xôi"
+    },
+    {
+        "thoi_gian": "26/10/2026 23:44:41",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "bơm xe"
+    },
+    {
+        "thoi_gian": "27/10/2026 23:46:42",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "mì quảng 2 tô"
+    },
+    {
+        "thoi_gian": "27/10/2026 23:46:54",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng"
+    },
+    {
+        "thoi_gian": "28/10/2026 23:48:38",
+        "so_tien": "24,000đ",
+        "so_tien_int": 24000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hamburger"
+    },
+    {
+        "thoi_gian": "30/10/2026 23:49:40",
+        "so_tien": "20,000đ",
+        "so_tien_int": 20000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "2 cái hotdog tam giác"
+    },
+    {
+        "thoi_gian": "01/11/2026 23:50:59",
+        "so_tien": "140,000đ",
+        "so_tien_int": 140000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "đi chơi vơi Nghĩa hủ tiếu-trà đào cam"
+    },
+    {
+        "thoi_gian": "29/10/2026 23:53:39",
+        "so_tien": "53,000đ",
+        "so_tien_int": 53000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu cty mắc clm"
+    },
+    {
+        "thoi_gian": "03/11/2026 23:54:17",
+        "so_tien": "41,000đ",
+        "so_tien_int": 41000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm vp đéo noo ?"
+    },
+    {
+        "thoi_gian": "02/11/2026 23:54:36",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng"
+    },
+    {
+        "thoi_gian": "02/11/2026 23:55:26",
+        "so_tien": "30,000đ",
+        "so_tien_int": 30000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "cơm gà"
+    },
+    {
+        "thoi_gian": "02/11/2026 23:57:12",
+        "so_tien": "23,000đ",
+        "so_tien_int": 23000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "bánh mì 2 ốp la cũng đc"
+    },
+    {
+        "thoi_gian": "26/10/2026 23:57:44",
+        "so_tien": "5,000đ",
+        "so_tien_int": 5000,
+        "danh_muc": "Hóa đơn",
+        "ghi_chu": "4g"
+    },
+    {
+        "thoi_gian": "03/11/2026 00:01:09",
+        "so_tien": "35,000đ",
+        "so_tien_int": 35000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "hủ tiếu tô hiệu"
+    },
+    {
+        "thoi_gian": "04/11/2026 20:22:07",
+        "so_tien": "15,000đ",
+        "so_tien_int": 15000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "xôi gà"
+    },
+    {
+        "thoi_gian": "04/11/2026 20:22:13",
+        "so_tien": "40,000đ",
+        "so_tien_int": 40000,
+        "danh_muc": "Di chuyển",
+        "ghi_chu": "xăng"
+    },
+    {
+        "thoi_gian": "04/11/2026 20:22:24",
+        "so_tien": "44,000đ",
+        "so_tien_int": 44000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": "3 cháo sườn phong"
+    },
+    {
+        "thoi_gian": "07/12/2026 23:51:45",
+        "so_tien": "123,000đ",
+        "so_tien_int": 123000,
+        "danh_muc": "Ăn uống",
+        "ghi_chu": ""
+    }
+]

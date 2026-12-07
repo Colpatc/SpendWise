@@ -13,6 +13,7 @@ import type {
   TransactionType,
 } from '@/types/database';
 import { getVNDateParts, isInPeriod } from '@/lib/timezone';
+import type { ParsedTransactionInput } from '@/lib/importExport';
 import { ThemeToggle } from './ThemeToggle';
 import { TransactionForm } from './TransactionForm';
 import { TransactionHistory } from './TransactionHistory';
@@ -55,7 +56,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [presets, setPresets] = useState<Preset[]>([]);
-  const [budget, setBudget] = useState<Budget | null>(null);
+  const [budgets, setBudgets] = useState<Budget[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
@@ -72,6 +73,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
   );
 
   const currentMonthKey = useMemo(() => getVNDateParts().monthKey, []);
+  const [selectedMonth, setSelectedMonth] = useState<string>(() => getVNDateParts().monthKey);
 
   const showToast = useCallback((type: 'success' | 'error', text: string) => {
     setToast({ type, text });
@@ -93,11 +95,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
             .order('transaction_date', { ascending: false }),
           supabase.from('categories').select('*').order('created_at', { ascending: true }),
           supabase.from('presets').select('*').order('created_at', { ascending: true }),
-          supabase
-            .from('budgets')
-            .select('*')
-            .eq('month_key', currentMonthKey)
-            .maybeSingle(),
+          supabase.from('budgets').select('*'),
         ]);
 
         if (txRes.error) throw txRes.error;
@@ -106,7 +104,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
         if (budgetRes.error) throw budgetRes.error;
 
         setTransactions((txRes.data || []) as Transaction[]);
-        setBudget((budgetRes.data as Budget) || null);
+        setBudgets((budgetRes.data || []) as Budget[]);
 
         // Nếu tài khoản chưa có categories/presets (ví dụ tạo trước khi chạy trigger), tự seed mặc định
         let loadedCats = (catRes.data || []) as Category[];
@@ -141,7 +139,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
         setSyncing(false);
       }
     },
-    [supabase, currentMonthKey, userId, showToast]
+    [supabase, userId, showToast]
   );
 
   useEffect(() => {
@@ -173,11 +171,26 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
     };
   }, [supabase, userId, loadAllData]);
 
-  // Giao dịch trong kỳ đang chọn (Ngày / Tuần / Tháng / Năm)
-  const periodTransactions = useMemo(
-    () => transactions.filter((tx) => isInPeriod(tx.transaction_date, period)),
-    [transactions, period]
+  const activeMonthKey = period === 'month' ? selectedMonth : currentMonthKey;
+  const selectedYear = useMemo(
+    () => parseInt(selectedMonth.split('-')[0], 10) || getVNDateParts().year,
+    [selectedMonth]
   );
+
+  // Giao dịch trong kỳ đang chọn (Ngày / Tuần / Tháng chọn / Năm)
+  const periodTransactions = useMemo(() => {
+    if (period === 'month') {
+      return transactions.filter(
+        (tx) => getVNDateParts(tx.transaction_date).monthKey === selectedMonth
+      );
+    }
+    if (period === 'year') {
+      return transactions.filter(
+        (tx) => getVNDateParts(tx.transaction_date).year === selectedYear
+      );
+    }
+    return transactions.filter((tx) => isInPeriod(tx.transaction_date, period));
+  }, [transactions, period, selectedMonth, selectedYear]);
 
   // Giao dịch hiển thị trên bảng lịch sử (áp dụng thêm Tìm kiếm + Danh mục)
   const filteredHistory = useMemo(() => {
@@ -195,16 +208,21 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
     });
   }, [periodTransactions, searchQuery, selectedCategory]);
 
-  // Tổng chi tiêu của tháng hiện tại (cho thẻ Ngân sách tháng)
-  const currentMonthExpense = useMemo(() => {
+  const activeBudget = useMemo(
+    () => budgets.find((b) => b.month_key === activeMonthKey) || null,
+    [budgets, activeMonthKey]
+  );
+
+  // Tổng chi tiêu của tháng đang hiển thị (cho thẻ Ngân sách tháng)
+  const activeMonthExpense = useMemo(() => {
     return transactions.reduce((sum, tx) => {
       if (tx.type !== 'expense') return sum;
-      if (getVNDateParts(tx.transaction_date).monthKey === currentMonthKey) {
+      if (getVNDateParts(tx.transaction_date).monthKey === activeMonthKey) {
         return sum + tx.amount;
       }
       return sum;
     }, 0);
-  }, [transactions, currentMonthKey]);
+  }, [transactions, activeMonthKey]);
 
   const handleSaveTransaction = async (payload: {
     id?: string;
@@ -296,7 +314,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
     const { error } = await supabase.from('budgets').upsert(
       {
         user_id: userId,
-        month_key: currentMonthKey,
+        month_key: activeMonthKey,
         amount,
         updated_at: new Date().toISOString(),
       },
@@ -310,6 +328,65 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
     await loadAllData(true);
   };
 
+  const handleImportTransactions = async (
+    items: ParsedTransactionInput[],
+    skipped: number
+  ) => {
+    // Tự động thêm các danh mục mới xuất hiện trong file JSON nếu chưa có
+    const existingKeys = new Set(categories.map((c) => `${c.type}::${c.name}`));
+    const missingCategories = new Map<string, { name: string; type: TransactionType }>();
+    for (const item of items) {
+      const key = `${item.type}::${item.category}`;
+      if (!existingKeys.has(key) && !missingCategories.has(key)) {
+        missingCategories.set(key, { name: item.category, type: item.type });
+      }
+    }
+
+    if (missingCategories.size > 0) {
+      const { error: catError } = await supabase.from('categories').upsert(
+        Array.from(missingCategories.values()).map((c) => ({
+          user_id: userId,
+          name: c.name,
+          type: c.type,
+          color: '#3b82f6',
+          is_default: false,
+        })),
+        { onConflict: 'user_id,name,type' }
+      );
+      if (catError) throw new Error(catError.message);
+    }
+
+    // Chèn theo từng lô 200 dòng để tránh giới hạn payload
+    const BATCH_SIZE = 200;
+    for (let i = 0; i < items.length; i += BATCH_SIZE) {
+      const batch = items.slice(i, i + BATCH_SIZE).map((item) => ({
+        user_id: userId,
+        transaction_date: item.transaction_date,
+        amount: item.amount,
+        type: item.type,
+        category: item.category,
+        note: item.note,
+      }));
+      const { error } = await supabase.from('transactions').insert(batch);
+      if (error) throw new Error(error.message);
+    }
+
+    await loadAllData(true);
+
+    // Nếu tháng đang chọn chưa có giao dịch nào trong file vừa nhập, tự chuyển sang tháng mới nhất trong file
+    const importedMonths = items
+      .map((item) => getVNDateParts(item.transaction_date).monthKey)
+      .sort();
+    const latestImportedMonth = importedMonths[importedMonths.length - 1];
+    if (latestImportedMonth && !importedMonths.includes(selectedMonth)) {
+      setSelectedMonth(latestImportedMonth);
+      setPeriod('month');
+    }
+
+    const skippedNote = skipped > 0 ? ` (bỏ qua ${skipped} dòng không hợp lệ)` : '';
+    showToast('success', `Đã nhập ${items.length} giao dịch từ JSON${skippedNote}.`);
+  };
+
   const handleLogout = async () => {
     await supabase.auth.signOut();
     router.push('/login');
@@ -320,7 +397,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
       {/* Top Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
               <Wallet className="w-5 h-5" />
@@ -329,8 +406,8 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
               <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                 Quản lý Chi tiêu
               </h1>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
-                {userEmail}
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Chào {userEmail}!
               </p>
             </div>
           </div>
@@ -383,7 +460,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
       )}
 
       {/* Main Content */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">
+      <main className="flex-1 max-w-[1800px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {loading ? (
           <div className="py-24 flex flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
             <RefreshCw className="w-7 h-7 animate-spin text-blue-600" />
@@ -391,8 +468,8 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Cột trái: Form nhập + Quick Preset + Lịch sử */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* Cột trái: Form nhập + Quick Preset */}
+            <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-22">
               <TransactionForm
                 categories={categories}
                 presets={presets}
@@ -402,6 +479,22 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
                 onAddCategory={handleAddCategory}
                 onAddPreset={handleAddPreset}
                 onDeletePreset={handleDeletePreset}
+              />
+            </div>
+
+            {/* Cột phải: Dashboard Tổng quan tài chính + Lịch sử giao dịch */}
+            <div className="lg:col-span-8 space-y-6">
+              <FinancialDashboard
+                allTransactions={transactions}
+                periodTransactions={periodTransactions}
+                period={period}
+                onPeriodChange={setPeriod}
+                selectedMonth={selectedMonth}
+                onSelectedMonthChange={setSelectedMonth}
+                currentMonthKey={activeMonthKey}
+                budgetAmount={activeBudget?.amount || 0}
+                currentMonthExpense={activeMonthExpense}
+                onSaveBudget={handleSaveBudget}
               />
 
               <TransactionHistory
@@ -417,20 +510,8 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 onDelete={handleDeleteTransaction}
-              />
-            </div>
-
-            {/* Cột phải: Dashboard Tổng quan tài chính */}
-            <div className="lg:col-span-7">
-              <FinancialDashboard
-                allTransactions={transactions}
-                periodTransactions={periodTransactions}
-                period={period}
-                onPeriodChange={setPeriod}
-                currentMonthKey={currentMonthKey}
-                budgetAmount={budget?.amount || 0}
-                currentMonthExpense={currentMonthExpense}
-                onSaveBudget={handleSaveBudget}
+                onImportTransactions={handleImportTransactions}
+                onNotify={showToast}
               />
             </div>
           </div>

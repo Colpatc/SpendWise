@@ -1,10 +1,15 @@
 'use client';
 
-import { useState } from 'react';
-import { Search, Pencil, Trash2, Filter } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Search, Pencil, Trash2, Filter, Upload, Download } from 'lucide-react';
 import type { Category, Transaction } from '@/types/database';
 import { formatVND } from '@/lib/format';
 import { formatVNDateTime } from '@/lib/timezone';
+import {
+  exportTransactionsToCsv,
+  parseTransactionsFromJson,
+  type ParsedTransactionInput,
+} from '@/lib/importExport';
 
 interface TransactionHistoryProps {
   transactions: Transaction[];
@@ -16,6 +21,11 @@ interface TransactionHistoryProps {
   editingId?: string | null;
   onEdit: (tx: Transaction) => void;
   onDelete: (id: string) => Promise<void>;
+  onImportTransactions: (
+    items: ParsedTransactionInput[],
+    skipped: number
+  ) => Promise<void>;
+  onNotify: (type: 'success' | 'error', text: string) => void;
 }
 
 export function TransactionHistory({
@@ -28,9 +38,13 @@ export function TransactionHistory({
   editingId,
   onEdit,
   onDelete,
+  onImportTransactions,
+  onNotify,
 }: TransactionHistoryProps) {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const uniqueCategoryNames = Array.from(new Set(categories.map((c) => c.name)));
 
@@ -44,6 +58,42 @@ export function TransactionHistory({
     }
   };
 
+  const handleJsonFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    setImporting(true);
+    try {
+      const content = await file.text();
+      const { valid, skipped } = parseTransactionsFromJson(content);
+      if (valid.length === 0) {
+        onNotify(
+          'error',
+          'Không tìm thấy giao dịch hợp lệ nào trong file JSON (cần có trường amount > 0).'
+        );
+        return;
+      }
+      await onImportTransactions(valid, skipped);
+    } catch (err) {
+      onNotify(
+        'error',
+        err instanceof Error ? err.message : 'Không thể đọc file JSON.'
+      );
+    } finally {
+      setImporting(false);
+    }
+  };
+
+  const handleExportCsv = () => {
+    if (transactions.length === 0) {
+      onNotify('error', 'Không có giao dịch nào để xuất CSV.');
+      return;
+    }
+    exportTransactionsToCsv(transactions);
+    onNotify('success', `Đã xuất ${transactions.length} giao dịch ra file CSV.`);
+  };
+
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs p-5 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -54,6 +104,37 @@ export function TransactionHistory({
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Hiển thị {transactions.length} giao dịch trong bộ lọc hiện tại
           </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            onChange={handleJsonFileChange}
+            className="hidden"
+          />
+          <button
+            type="button"
+            disabled={importing}
+            onClick={() => fileInputRef.current?.click()}
+            title="Nhập giao dịch từ file JSON"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 disabled:opacity-50 transition-colors cursor-pointer"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span>{importing ? 'Đang nhập...' : 'Nhập JSON'}</span>
+          </button>
+
+          <button
+            type="button"
+            disabled={transactions.length === 0}
+            onClick={handleExportCsv}
+            title="Xuất danh sách đang hiển thị ra file CSV"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Xuất CSV</span>
+          </button>
         </div>
       </div>
 
@@ -92,7 +173,7 @@ export function TransactionHistory({
           Chưa có giao dịch nào phù hợp với bộ lọc.
         </div>
       ) : (
-        <div className="overflow-x-auto max-h-[460px] overflow-y-auto">
+        <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
           <table className="w-full text-left border-collapse">
             <thead className="sticky top-0 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-xs text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
@@ -136,7 +217,7 @@ export function TransactionHistory({
                         {tx.category}
                       </span>
                     </td>
-                    <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300 max-w-[200px] truncate">
+                    <td className="py-2.5 px-3 text-slate-700 dark:text-slate-300 break-words">
                       {tx.note || <span className="text-slate-400">—</span>}
                     </td>
                     <td className="py-2.5 px-3 whitespace-nowrap text-right">

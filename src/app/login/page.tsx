@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Wallet, Mail, Lock, LogIn, UserPlus, Loader2 } from 'lucide-react';
+import { Wallet, User, Lock, LogIn, UserPlus, Loader2 } from 'lucide-react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { SetupGuide } from '@/components/SetupGuide';
@@ -10,7 +10,7 @@ import { SetupGuide } from '@/components/SetupGuide';
 export default function LoginPage() {
   const router = useRouter();
   const [mode, setMode] = useState<'login' | 'register'>('login');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -26,12 +26,26 @@ export default function LoginPage() {
     setError(null);
     setMessage(null);
 
-    if (!email.trim() || !password) {
-      setError('Vui lòng nhập đầy đủ email và mật khẩu.');
+    const rawUsername = username.trim();
+    if (!rawUsername || !password) {
+      setError('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');
+      return;
+    }
+
+    if (/\s/.test(rawUsername)) {
+      setError('Tên đăng nhập không được chứa khoảng trắng.');
       return;
     }
 
     if (mode === 'register') {
+      if (rawUsername.includes('@')) {
+        setError('Tên đăng nhập không cần ký tự @.');
+        return;
+      }
+      if (!/^[a-zA-Z0-9._-]{3,30}$/.test(rawUsername)) {
+        setError('Tên đăng nhập dài 3–30 ký tự, chỉ gồm chữ, số, dấu chấm, gạch dưới hoặc gạch ngang.');
+        return;
+      }
       if (password.length < 6) {
         setError('Mật khẩu phải có ít nhất 6 ký tự.');
         return;
@@ -42,20 +56,25 @@ export default function LoginPage() {
       }
     }
 
+    // Nếu người dùng nhập sẵn email cũ (có @) thì giữ nguyên, ngược lại chuyển thành email nội bộ
+    const authEmail = rawUsername.includes('@')
+      ? rawUsername.toLowerCase()
+      : `${rawUsername.toLowerCase()}@spendwise.local`;
+
     setLoading(true);
     try {
       const supabase = createClient();
 
       if (mode === 'login') {
         const { error: signInError } = await supabase.auth.signInWithPassword({
-          email: email.trim(),
+          email: authEmail,
           password,
         });
         if (signInError) {
           if (signInError.message.includes('Invalid login credentials')) {
-            setError('Email hoặc mật khẩu không đúng.');
+            setError('Tên đăng nhập hoặc mật khẩu không đúng.');
           } else if (signInError.message.includes('Email not confirmed')) {
-            setError('Email chưa được xác nhận. Vui lòng kiểm tra hộp thư của bạn.');
+            setError('Tài khoản chưa được xác nhận trên Supabase. Hãy tắt Confirm email trong Supabase Auth.');
           } else {
             setError(signInError.message);
           }
@@ -65,11 +84,20 @@ export default function LoginPage() {
         router.refresh();
       } else {
         const { data, error: signUpError } = await supabase.auth.signUp({
-          email: email.trim(),
+          email: authEmail,
           password,
+          options: {
+            data: {
+              username: rawUsername,
+            },
+          },
         });
         if (signUpError) {
-          setError(signUpError.message);
+          if (signUpError.message.toLowerCase().includes('already registered')) {
+            setError('Tên đăng nhập này đã tồn tại.');
+          } else {
+            setError(signUpError.message);
+          }
           return;
         }
         if (data.session) {
@@ -77,7 +105,7 @@ export default function LoginPage() {
           router.refresh();
         } else {
           setMessage(
-            'Đăng ký thành công! Vui lòng kiểm tra email để xác nhận tài khoản trước khi đăng nhập.'
+            'Tạo tài khoản thành công! Lưu ý: cần tắt "Confirm email" trong Supabase Dashboard → Authentication → Providers → Email để đăng nhập bằng tên đăng nhập ngay.'
           );
           setMode('login');
         }
@@ -157,16 +185,17 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-              Email
+              Tên đăng nhập
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
-                type="email"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ban@example.com"
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="vd: minhloc2005"
                 className="w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>

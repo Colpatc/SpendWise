@@ -19,6 +19,8 @@ import {
   ArrowUpRight,
   BarChart3,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   PieChart as PieChartIcon,
   FileSpreadsheet,
   Sparkles,
@@ -48,10 +50,22 @@ interface FinancialDashboardProps {
   periodTransactions: Transaction[];
   period: PeriodFilter;
   onPeriodChange: (period: PeriodFilter) => void;
+  selectedMonth: string;
+  onSelectedMonthChange: (monthKey: string) => void;
   currentMonthKey: string;
   budgetAmount: number;
   currentMonthExpense: number;
   onSaveBudget: (amount: number) => Promise<void>;
+}
+
+function shiftMonthKey(monthKey: string, delta: number): string {
+  const [yStr, mStr] = monthKey.split('-');
+  const y = parseInt(yStr, 10);
+  const m = parseInt(mStr, 10);
+  const d = new Date(Date.UTC(y, m - 1 + delta, 1));
+  const ny = d.getUTCFullYear();
+  const nm = String(d.getUTCMonth() + 1).padStart(2, '0');
+  return `${ny}-${nm}`;
 }
 
 export function FinancialDashboard({
@@ -59,6 +73,8 @@ export function FinancialDashboard({
   periodTransactions,
   period,
   onPeriodChange,
+  selectedMonth,
+  onSelectedMonthChange,
   currentMonthKey,
   budgetAmount,
   currentMonthExpense,
@@ -68,6 +84,10 @@ export function FinancialDashboard({
   const [selectedMonthModal, setSelectedMonthModal] = useState<string | null>(null);
 
   const vnNow = useMemo(() => getVNDateParts(), []);
+  const selectedYear = useMemo(
+    () => parseInt(selectedMonth.split('-')[0], 10) || vnNow.year,
+    [selectedMonth, vnNow.year]
+  );
 
   // Tổng Thu, Tổng Chi, Số dư trong kỳ đang lọc
   const summary = useMemo(() => {
@@ -89,21 +109,21 @@ export function FinancialDashboard({
     const expenses = allTransactions.filter((t) => t.type === 'expense');
 
     if (period === 'year') {
-      // 12 tháng của năm hiện tại — hỗ trợ click mở Chi tiết tháng
+      // 12 tháng của năm đang chọn — hỗ trợ click mở Chi tiết tháng
       const months = Array.from({ length: 12 }, (_, idx) => {
         const m = idx + 1;
         const mStr = String(m).padStart(2, '0');
         return {
           label: `T${m}`,
-          fullLabel: `Tháng ${m}`,
-          monthKey: `${vnNow.year}-${mStr}`,
+          fullLabel: `Tháng ${m}/${selectedYear}`,
+          monthKey: `${selectedYear}-${mStr}`,
           amount: 0,
         };
       });
 
       for (const tx of expenses) {
         const p = getVNDateParts(tx.transaction_date);
-        if (p.year === vnNow.year) {
+        if (p.year === selectedYear) {
           months[p.month - 1].amount += tx.amount;
         }
       }
@@ -158,7 +178,7 @@ export function FinancialDashboard({
       else buckets[2].amount += tx.amount;
     }
     return { isMonthlyClickable: false, data: buckets };
-  }, [allTransactions, periodTransactions, period, vnNow.year, currentMonthKey]);
+  }, [allTransactions, periodTransactions, period, selectedYear, currentMonthKey]);
 
   // Dữ liệu Donut chart phân bổ danh mục chi tiêu trong kỳ
   const categoryBreakdown = useMemo(() => {
@@ -216,18 +236,27 @@ export function FinancialDashboard({
     // Số ngày trong kỳ để tính trung bình chi/ngày
     let dayCount = 1;
     if (period === 'week') dayCount = 7;
-    else if (period === 'month') dayCount = vnNow.day;
-    else if (period === 'year') {
-      const startOfYear = Date.UTC(vnNow.year, 0, 1);
-      const today = Date.UTC(vnNow.year, vnNow.month - 1, vnNow.day);
-      dayCount = Math.max(1, Math.floor((today - startOfYear) / 86_400_000) + 1);
+    else if (period === 'month') {
+      if (selectedMonth === vnNow.monthKey) {
+        dayCount = vnNow.day;
+      } else {
+        const [sy, sm] = selectedMonth.split('-').map((v) => parseInt(v, 10));
+        dayCount = new Date(Date.UTC(sy, sm, 0)).getUTCDate() || 30;
+      }
+    } else if (period === 'year') {
+      if (selectedYear === vnNow.year) {
+        const startOfYear = Date.UTC(vnNow.year, 0, 1);
+        const today = Date.UTC(vnNow.year, vnNow.month - 1, vnNow.day);
+        dayCount = Math.max(1, Math.floor((today - startOfYear) / 86_400_000) + 1);
+      } else {
+        dayCount = 365;
+      }
     }
 
     const avgPerDay = Math.round(summary.expense / dayCount);
 
-    // So sánh tháng này với tháng trước
-    const prevMonthDate = new Date(Date.UTC(vnNow.year, vnNow.month - 2, 15));
-    const prevMonthKey = getVNDateParts(prevMonthDate).monthKey;
+    // So sánh tháng đang xem với tháng liền trước đó
+    const prevMonthKey = shiftMonthKey(currentMonthKey, -1);
 
     let prevMonthExpense = 0;
     for (const tx of allTransactions) {
@@ -263,6 +292,10 @@ export function FinancialDashboard({
     vnNow.year,
     vnNow.month,
     vnNow.day,
+    vnNow.monthKey,
+    selectedMonth,
+    selectedYear,
+    currentMonthKey,
     summary.expense,
     summary.income,
     currentMonthExpense,
@@ -295,21 +328,81 @@ export function FinancialDashboard({
           </p>
         </div>
 
-        <div className="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-          {periodOptions.map((opt) => (
-            <button
-              key={opt.key}
-              type="button"
-              onClick={() => onPeriodChange(opt.key)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                period === opt.key
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          {period === 'month' && (
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <button
+                type="button"
+                onClick={() => onSelectedMonthChange(shiftMonthKey(selectedMonth, -1))}
+                title="Tháng trước"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => {
+                  if (e.target.value) onSelectedMonthChange(e.target.value);
+                }}
+                aria-label="Chọn tháng xem chi tiêu"
+                className="px-1.5 py-1 text-xs font-semibold bg-transparent text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer"
+              />
+              <button
+                type="button"
+                onClick={() => onSelectedMonthChange(shiftMonthKey(selectedMonth, 1))}
+                title="Tháng sau"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          {period === 'year' && (
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectedMonthChange(`${selectedYear - 1}-${selectedMonth.split('-')[1]}`)
+                }
+                title="Năm trước"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="px-2 py-1 text-xs font-semibold text-slate-800 dark:text-slate-100">
+                Năm {selectedYear}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  onSelectedMonthChange(`${selectedYear + 1}-${selectedMonth.split('-')[1]}`)
+                }
+                title="Năm sau"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+
+          <div className="inline-flex p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+            {periodOptions.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => onPeriodChange(opt.key)}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                  period === opt.key
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -395,6 +488,18 @@ export function FinancialDashboard({
               <BarChart
                 data={barChartData.data}
                 margin={{ top: 26, right: 12, left: -8, bottom: 4 }}
+                className={barChartData.isMonthlyClickable ? 'cursor-pointer' : ''}
+                onClick={(state) => {
+                  if (!barChartData.isMonthlyClickable || !state) return;
+                  const idx =
+                    typeof state.activeTooltipIndex === 'number'
+                      ? state.activeTooltipIndex
+                      : barChartData.data.findIndex((d) => d.label === state.activeLabel);
+                  const target = idx >= 0 ? barChartData.data[idx] : undefined;
+                  if (target?.monthKey) {
+                    setSelectedMonthModal(target.monthKey);
+                  }
+                }}
               >
                 <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.2} />
                 <XAxis
