@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Plus,
   Save,
@@ -61,6 +61,7 @@ interface TransactionFormProps {
     note: string;
   }) => Promise<void>;
   onDeletePreset: (id: string) => Promise<void>;
+  focusTrigger?: number;
 }
 
 export function TransactionForm({
@@ -72,6 +73,7 @@ export function TransactionForm({
   onAddCategory,
   onAddPreset,
   onDeletePreset,
+  focusTrigger = 0,
 }: TransactionFormProps) {
   const [type, setType] = useState<TransactionType>('expense');
   const [dateInput, setDateInput] = useState<string>(() => getDefaultDateAndSlot().date);
@@ -81,6 +83,10 @@ export function TransactionForm({
   const [note, setNote] = useState<string>('');
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [highlighted, setHighlighted] = useState(false);
+
+  const amountInputRef = useRef<HTMLInputElement | null>(null);
+  const formCardRef = useRef<HTMLDivElement | null>(null);
 
   // State thêm danh mục mới
   const [showNewCat, setShowNewCat] = useState(false);
@@ -101,6 +107,24 @@ export function TransactionForm({
     () => categories.filter((c) => c.type === type),
     [categories, type]
   );
+
+  // Mở nhanh & focus ô nhập số tiền khi bấm từ thông báo nhắc nhở (Deep Link)
+  useEffect(() => {
+    if (focusTrigger <= 0) return;
+    setType('expense');
+    setHighlighted(true);
+    formCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const focusTimer = setTimeout(() => {
+      amountInputRef.current?.focus();
+    }, 150);
+    const highlightTimer = setTimeout(() => {
+      setHighlighted(false);
+    }, 1800);
+    return () => {
+      clearTimeout(focusTimer);
+      clearTimeout(highlightTimer);
+    };
+  }, [focusTrigger]);
 
   // Đồng bộ form khi chọn Sửa giao dịch
   useEffect(() => {
@@ -246,9 +270,16 @@ export function TransactionForm({
   );
 
   return (
-    <div className="space-y-4">
+    <div id="transaction-form" className="space-y-4">
       {/* Card Form quản lý giao dịch */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs p-5 space-y-4">
+      <div
+        ref={formCardRef}
+        className={`rounded-2xl border bg-white dark:bg-slate-900 shadow-xs p-5 space-y-4 transition-all ${
+          highlighted
+            ? 'border-blue-500 ring-2 ring-blue-500/40'
+            : 'border-slate-200 dark:border-slate-800'
+        }`}
+      >
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
             {editingTransaction ? 'Chỉnh sửa giao dịch' : 'Quản lý giao dịch'}
@@ -349,6 +380,7 @@ export function TransactionForm({
               )}
             </div>
             <input
+              ref={amountInputRef}
               type="text"
               inputMode="text"
               value={amountRaw}

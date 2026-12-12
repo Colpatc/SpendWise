@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { LogOut, RefreshCw, Wallet, CheckCircle2, AlertCircle } from 'lucide-react';
+import { LogOut, RefreshCw, Wallet, CheckCircle2, AlertCircle, Bell } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import type {
   Budget,
@@ -18,6 +18,14 @@ import { ThemeToggle } from './ThemeToggle';
 import { TransactionForm } from './TransactionForm';
 import { TransactionHistory } from './TransactionHistory';
 import { FinancialDashboard } from './FinancialDashboard';
+import { ReminderModal } from './ReminderModal';
+import {
+  loadReminderConfig,
+  REMINDER_LAST_DATE_KEY,
+  saveReminderConfig,
+  triggerExpenseReminderNotification,
+  type ReminderConfig,
+} from '@/lib/notifications';
 
 interface ExpenseTrackerAppProps {
   userId: string;
@@ -74,6 +82,18 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
 
   const currentMonthKey = useMemo(() => getVNDateParts().monthKey, []);
   const [selectedMonth, setSelectedMonth] = useState<string>(() => getVNDateParts().monthKey);
+
+  // Nhắc nhở ghi chi tiêu & Deep link mở nhanh form
+  const [reminderOpen, setReminderOpen] = useState(false);
+  const [reminderConfig, setReminderConfig] = useState<ReminderConfig>(() =>
+    loadReminderConfig()
+  );
+  const [formFocusTrigger, setFormFocusTrigger] = useState(0);
+
+  const openQuickAddForm = useCallback(() => {
+    setEditingTx(null);
+    setFormFocusTrigger((n) => n + 1);
+  }, []);
 
   const showToast = useCallback((type: 'success' | 'error', text: string) => {
     setToast({ type, text });
@@ -145,6 +165,57 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
   useEffect(() => {
     loadAllData();
   }, [loadAllData]);
+
+  // Lắng nghe Deep Link (?action=add) và message từ Service Worker khi bấm vào thông báo
+  useEffect(() => {
+    if (loading) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('action') === 'add' || window.location.hash === '#transaction-form') {
+      openQuickAddForm();
+      window.history.replaceState({}, '', '/');
+    }
+  }, [loading, openQuickAddForm]);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'OPEN_ADD_FORM') {
+        openQuickAddForm();
+      }
+    };
+    navigator.serviceWorker.addEventListener('message', handleMessage);
+    return () => navigator.serviceWorker.removeEventListener('message', handleMessage);
+  }, [openQuickAddForm]);
+
+  // Kiểm tra định kỳ mỗi 30 giây xem đã đến giờ nhắc và hôm nay chưa có chi tiêu nào chưa
+  useEffect(() => {
+    if (loading || !reminderConfig.enabled) return;
+
+    const checkAndNotify = () => {
+      if (typeof window === 'undefined' || !('Notification' in window)) return;
+      if (Notification.permission !== 'granted') return;
+
+      const vnNow = getVNDateParts();
+      const nowHHmm = `${String(vnNow.hour).padStart(2, '0')}:${String(vnNow.minute).padStart(2, '0')}`;
+      if (nowHHmm < reminderConfig.time) return;
+
+      if (localStorage.getItem(REMINDER_LAST_DATE_KEY) === vnNow.dateStr) return;
+
+      const hasExpenseToday = transactions.some(
+        (tx) =>
+          tx.type === 'expense' &&
+          getVNDateParts(tx.transaction_date).dateStr === vnNow.dateStr
+      );
+      if (hasExpenseToday) return;
+
+      localStorage.setItem(REMINDER_LAST_DATE_KEY, vnNow.dateStr);
+      triggerExpenseReminderNotification(openQuickAddForm);
+    };
+
+    checkAndNotify();
+    const timer = setInterval(checkAndNotify, 30_000);
+    return () => clearInterval(timer);
+  }, [loading, reminderConfig.enabled, reminderConfig.time, transactions, openQuickAddForm]);
 
   // Đăng ký Supabase Realtime để đồng bộ 2 chiều tức thì với Python Desktop
   useEffect(() => {
@@ -415,6 +486,19 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={() => setReminderOpen(true)}
+              title="Cài đặt nhắc nhở ghi chi tiêu"
+              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+            >
+              <Bell className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Nhắc nhở</span>
+              {reminderConfig.enabled && (
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => loadAllData(true)}
               disabled={syncing}
               title="Đồng bộ dữ liệu mới nhất"
@@ -479,6 +563,7 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
                 onAddCategory={handleAddCategory}
                 onAddPreset={handleAddPreset}
                 onDeletePreset={handleDeletePreset}
+                focusTrigger={formFocusTrigger}
               />
             </div>
 
@@ -517,6 +602,17 @@ export function ExpenseTrackerApp({ userId, userEmail }: ExpenseTrackerAppProps)
           </div>
         )}
       </main>
+
+      <ReminderModal
+        open={reminderOpen}
+        config={reminderConfig}
+        onChangeConfig={(next) => {
+          setReminderConfig(next);
+          saveReminderConfig(next);
+        }}
+        onClose={() => setReminderOpen(false)}
+        onDeepLink={openQuickAddForm}
+      />
     </div>
   );
 }
