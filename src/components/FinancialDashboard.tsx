@@ -10,6 +10,7 @@ import {
   CartesianGrid,
   Tooltip,
   LabelList,
+  ReferenceLine,
   PieChart,
   Pie,
   Cell,
@@ -30,7 +31,7 @@ import type { PeriodFilter, Transaction } from '@/types/database';
 import { formatCompactVND, formatVND } from '@/lib/format';
 import { formatVNDateShort, getVNDateParts, getWeekOfMonth } from '@/lib/timezone';
 import { BudgetCard } from './BudgetCard';
-import { MonthDetailModal } from './MonthDetailModal';
+import { MonthDetailModal, type ChartBucketDetail, type DailyRange } from './MonthDetailModal';
 
 const CHART_COLORS = [
   '#3b82f6',
@@ -81,7 +82,7 @@ export function FinancialDashboard({
   onSaveBudget,
 }: FinancialDashboardProps) {
   const [activeTab, setActiveTab] = useState<DashboardTab>('trend');
-  const [selectedMonthModal, setSelectedMonthModal] = useState<string | null>(null);
+  const [selectedBarDetail, setSelectedBarDetail] = useState<ChartBucketDetail | null>(null);
 
   const vnNow = useMemo(() => getVNDateParts(), []);
   const selectedYear = useMemo(
@@ -112,12 +113,14 @@ export function FinancialDashboard({
       // 12 tháng của năm đang chọn — hỗ trợ click mở Chi tiết tháng
       const months = Array.from({ length: 12 }, (_, idx) => {
         const m = idx + 1;
-        const mStr = String(m).padStart(2, '0');
         return {
           label: `T${m}`,
           fullLabel: `Tháng ${m}/${selectedYear}`,
-          monthKey: `${selectedYear}-${mStr}`,
+          detailTitle: `Chi tiết - Tháng ${m}/${selectedYear}`,
+          showWeeklyChart: true,
+          dailyRange: undefined as DailyRange | undefined,
           amount: 0,
+          transactions: [] as Transaction[],
         };
       });
 
@@ -125,34 +128,56 @@ export function FinancialDashboard({
         const p = getVNDateParts(tx.transaction_date);
         if (p.year === selectedYear) {
           months[p.month - 1].amount += tx.amount;
+          months[p.month - 1].transactions.push(tx);
         }
       }
-      return { isMonthlyClickable: true, data: months };
+      return months;
     }
 
     if (period === 'month') {
-      // 5 tuần của tháng hiện tại
-      const weeks = [1, 2, 3, 4, 5].map((w) => ({
-        label: `Tuần ${w}`,
-        fullLabel: `Tuần ${w}`,
-        monthKey: currentMonthKey,
-        amount: 0,
-      }));
+      // 5 tuần của tháng đang chọn
+      const [yStr, mStr] = selectedMonth.split('-');
+      const yNum = parseInt(yStr, 10);
+      const mNum = parseInt(mStr, 10);
+      const daysInMonth = new Date(Date.UTC(yNum, mNum, 0)).getUTCDate();
+      const monthLabel = `Tháng ${mNum}/${yStr}`;
+      const weeks = [1, 2, 3, 4, 5].map((w) => {
+        const startDay = (w - 1) * 7 + 1;
+        const endDay = w === 5 ? daysInMonth : Math.min(w * 7, daysInMonth);
+        return {
+          label: `Tuần ${w}`,
+          fullLabel: `Tuần ${w} (${monthLabel})`,
+          detailTitle: `Chi tiết - Tuần ${w} (${monthLabel})`,
+          showWeeklyChart: false,
+          dailyRange:
+            startDay <= daysInMonth
+              ? ({ year: yNum, month: mNum, startDay, endDay } as DailyRange)
+              : undefined,
+          amount: 0,
+          transactions: [] as Transaction[],
+        };
+      });
       for (const tx of periodTransactions) {
         if (tx.type !== 'expense') continue;
         const p = getVNDateParts(tx.transaction_date);
-        weeks[getWeekOfMonth(p.day) - 1].amount += tx.amount;
+        const idx = getWeekOfMonth(p.day) - 1;
+        weeks[idx].amount += tx.amount;
+        weeks[idx].transactions.push(tx);
       }
-      return { isMonthlyClickable: false, data: weeks };
+      return weeks;
     }
 
     if (period === 'week') {
       // Thứ 2 -> CN
-      const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((label) => ({
+      const fullDayNames = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+      const days = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((label, idx) => ({
         label,
-        fullLabel: label,
-        monthKey: currentMonthKey,
+        fullLabel: fullDayNames[idx],
+        detailTitle: `Chi tiết - ${fullDayNames[idx]}`,
+        showWeeklyChart: false,
+        dailyRange: undefined as DailyRange | undefined,
         amount: 0,
+        transactions: [] as Transaction[],
       }));
       for (const tx of periodTransactions) {
         if (tx.type !== 'expense') continue;
@@ -160,25 +185,68 @@ export function FinancialDashboard({
         const dow = new Date(Date.UTC(p.year, p.month - 1, p.day)).getUTCDay();
         const idx = dow === 0 ? 6 : dow - 1;
         days[idx].amount += tx.amount;
+        days[idx].transactions.push(tx);
       }
-      return { isMonthlyClickable: false, data: days };
+      return days;
     }
 
     // period === 'day': Nhóm theo khung giờ trong ngày
     const buckets = [
-      { label: 'Sáng', fullLabel: '00:00 - 11:59', monthKey: currentMonthKey, amount: 0 },
-      { label: 'Chiều', fullLabel: '12:00 - 17:59', monthKey: currentMonthKey, amount: 0 },
-      { label: 'Tối', fullLabel: '18:00 - 23:59', monthKey: currentMonthKey, amount: 0 },
+      {
+        label: 'Sáng',
+        fullLabel: '00:00 - 11:59',
+        detailTitle: 'Chi tiết - Buổi Sáng (00:00 - 11:59)',
+        showWeeklyChart: false,
+        dailyRange: undefined as DailyRange | undefined,
+        amount: 0,
+        transactions: [] as Transaction[],
+      },
+      {
+        label: 'Chiều',
+        fullLabel: '12:00 - 17:59',
+        detailTitle: 'Chi tiết - Buổi Chiều (12:00 - 17:59)',
+        showWeeklyChart: false,
+        dailyRange: undefined as DailyRange | undefined,
+        amount: 0,
+        transactions: [] as Transaction[],
+      },
+      {
+        label: 'Tối',
+        fullLabel: '18:00 - 23:59',
+        detailTitle: 'Chi tiết - Buổi Tối (18:00 - 23:59)',
+        showWeeklyChart: false,
+        dailyRange: undefined as DailyRange | undefined,
+        amount: 0,
+        transactions: [] as Transaction[],
+      },
     ];
     for (const tx of periodTransactions) {
       if (tx.type !== 'expense') continue;
       const p = getVNDateParts(tx.transaction_date);
-      if (p.hour < 12) buckets[0].amount += tx.amount;
-      else if (p.hour < 18) buckets[1].amount += tx.amount;
-      else buckets[2].amount += tx.amount;
+      const idx = p.hour < 12 ? 0 : p.hour < 18 ? 1 : 2;
+      buckets[idx].amount += tx.amount;
+      buckets[idx].transactions.push(tx);
     }
-    return { isMonthlyClickable: false, data: buckets };
-  }, [allTransactions, periodTransactions, period, selectedYear, currentMonthKey]);
+    return buckets;
+  }, [allTransactions, periodTransactions, period, selectedYear, selectedMonth]);
+
+  const openBarDetailByIndex = (idx: number) => {
+    const target = barChartData[idx];
+    if (!target) return;
+    setSelectedBarDetail({
+      title: target.detailTitle,
+      transactions: target.transactions,
+      showWeeklyChart: target.showWeeklyChart,
+      dailyRange: target.dailyRange,
+    });
+  };
+
+  const avgBarAmount = useMemo(() => {
+    const nonZero = barChartData.filter((d) => d.amount > 0);
+    if (nonZero.length === 0) return 0;
+    const sum = nonZero.reduce((acc, d) => acc + d.amount, 0);
+    return Math.round(sum / nonZero.length);
+  }, [barChartData]);
 
   // Dữ liệu Donut chart phân bổ danh mục chi tiêu trong kỳ
   const categoryBreakdown = useMemo(() => {
@@ -474,10 +542,18 @@ export function FinancialDashboard({
             ))}
           </div>
 
-          {activeTab === 'trend' && barChartData.isMonthlyClickable && (
-            <span className="text-[11px] text-slate-400 dark:text-slate-500">
-              Bấm vào cột tháng để xem chi tiết tuần &amp; danh mục
-            </span>
+          {activeTab === 'trend' && (
+            <div className="flex flex-wrap items-center gap-3 text-[11px]">
+              {avgBarAmount > 0 && (
+                <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+                  <span className="w-4 border-t-2 border-dashed border-amber-500 inline-block" />
+                  Trung bình: {formatVND(avgBarAmount)}
+                </span>
+              )}
+              <span className="text-slate-400 dark:text-slate-500">
+                Bấm vào ô cột để xem chi tiết
+              </span>
+            </div>
           )}
         </div>
 
@@ -486,19 +562,23 @@ export function FinancialDashboard({
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
-                data={barChartData.data}
+                data={barChartData}
                 margin={{ top: 26, right: 12, left: -8, bottom: 4 }}
-                className={barChartData.isMonthlyClickable ? 'cursor-pointer' : ''}
+                className="cursor-pointer"
                 onClick={(state) => {
-                  if (!barChartData.isMonthlyClickable || !state) return;
+                  if (!state) return;
+                  const rawIdx = state.activeTooltipIndex;
+                  const parsedIdx =
+                    typeof rawIdx === 'number'
+                      ? rawIdx
+                      : typeof rawIdx === 'string' && rawIdx !== ''
+                        ? Number(rawIdx)
+                        : -1;
                   const idx =
-                    typeof state.activeTooltipIndex === 'number'
-                      ? state.activeTooltipIndex
-                      : barChartData.data.findIndex((d) => d.label === state.activeLabel);
-                  const target = idx >= 0 ? barChartData.data[idx] : undefined;
-                  if (target?.monthKey) {
-                    setSelectedMonthModal(target.monthKey);
-                  }
+                    parsedIdx >= 0
+                      ? parsedIdx
+                      : barChartData.findIndex((d) => d.label === state.activeLabel);
+                  if (idx >= 0) openBarDetailByIndex(idx);
                 }}
               >
                 <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.2} />
@@ -526,18 +606,29 @@ export function FinancialDashboard({
                     fontSize: '12px',
                   }}
                 />
+                {avgBarAmount > 0 && (
+                  <ReferenceLine
+                    y={avgBarAmount}
+                    stroke="#f59e0b"
+                    strokeDasharray="5 5"
+                    strokeWidth={1.5}
+                    label={{
+                      value: `TB: ${formatCompactVND(avgBarAmount)}`,
+                      position: 'insideTopRight',
+                      fill: '#f59e0b',
+                      fontSize: 11,
+                      fontWeight: 600,
+                    }}
+                  />
+                )}
                 <Bar
                   dataKey="amount"
                   fill="#3b82f6"
                   radius={[6, 6, 0, 0]}
                   maxBarSize={42}
-                  className={barChartData.isMonthlyClickable ? 'cursor-pointer' : ''}
-                  onClick={(_, index) => {
-                    const target = barChartData.data[index];
-                    if (barChartData.isMonthlyClickable && target?.monthKey) {
-                      setSelectedMonthModal(target.monthKey);
-                    }
-                  }}
+                  background={{ fill: 'rgba(148, 163, 184, 0.05)', radius: 6, cursor: 'pointer' }}
+                  className="cursor-pointer"
+                  onClick={(_, index) => openBarDetailByIndex(index)}
                 >
                   <LabelList
                     dataKey="amount"
@@ -793,11 +884,10 @@ export function FinancialDashboard({
         )}
       </div>
 
-      {/* Modal Chi tiết tháng khi bấm cột tháng */}
+      {/* Modal Chi tiết khi bấm vào ô cột */}
       <MonthDetailModal
-        monthKey={selectedMonthModal}
-        transactions={allTransactions}
-        onClose={() => setSelectedMonthModal(null)}
+        detail={selectedBarDetail}
+        onClose={() => setSelectedBarDetail(null)}
       />
     </div>
   );

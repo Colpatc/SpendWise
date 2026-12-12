@@ -1,9 +1,10 @@
+import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { createClient, isServerSupabaseConfigured } from '@/lib/supabase/server';
 import { SetupGuide } from '@/components/SetupGuide';
 import { ExpenseTrackerApp } from '@/components/ExpenseTrackerApp';
 
-export default async function HomePage() {
+async function AuthenticatedApp() {
   if (!isServerSupabaseConfigured()) {
     return <SetupGuide />;
   }
@@ -24,7 +25,19 @@ export default async function HomePage() {
   const fallbackName = user.email ? user.email.split('@')[0] : 'bạn';
   const displayName = metaUsername || fallbackName;
 
+  return <ExpenseTrackerApp userId={user.id} userEmail={displayName} />;
+}
+
+export default function HomePage() {
   return (
-    <ExpenseTrackerApp userId={user.id} userEmail={displayName} />
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-sm text-slate-500">
+          Đang tải ứng dụng...
+        </div>
+      }
+    >
+      <AuthenticatedApp />
+    </Suspense>
   );
 }
