@@ -136,3 +136,62 @@ export function isInPeriod(
 export function getWeekOfMonth(day: number): number {
   return Math.min(5, Math.floor((day - 1) / 7) + 1);
 }
+
+export interface CalendarWeekSlot {
+  label: string; // T2..CN
+  fullDayName: string; // Thứ 2..Chủ nhật
+  day: number | null; // null nếu không thuộc tháng
+  dateStr: string | null; // YYYY-MM-DD
+}
+
+export interface CalendarWeek {
+  weekNumber: number; // 1..6
+  label: string; // Tuần 1..Tuần 6
+  slots: CalendarWeekSlot[]; // Luôn đủ 7 phần tử T2 -> CN
+}
+
+const WEEKDAY_SHORT = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const WEEKDAY_FULL = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+
+/**
+ * Chia các ngày trong tháng thành các tuần theo lịch thực tế (bắt đầu Thứ 2, kết thúc Chủ nhật).
+ * Những ô đầu tuần 1 hoặc cuối tuần cuối không thuộc tháng sẽ có `day: null`.
+ */
+export function getCalendarWeeksOfMonth(year: number, month: number): CalendarWeek[] {
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay(); // 0=CN, 1=T2..6=T7
+  const firstOffset = firstDow === 0 ? 6 : firstDow - 1;
+  const totalWeeks = Math.ceil((firstOffset + daysInMonth) / 7);
+  const mm = String(month).padStart(2, '0');
+
+  const weeks: CalendarWeek[] = [];
+  for (let w = 0; w < totalWeeks; w++) {
+    const slots: CalendarWeekSlot[] = [];
+    for (let dowIdx = 0; dowIdx < 7; dowIdx++) {
+      const dayNum = w * 7 + dowIdx - firstOffset + 1;
+      const inMonth = dayNum >= 1 && dayNum <= daysInMonth;
+      const dd = inMonth ? String(dayNum).padStart(2, '0') : null;
+      slots.push({
+        label: WEEKDAY_SHORT[dowIdx],
+        fullDayName: WEEKDAY_FULL[dowIdx],
+        day: inMonth ? dayNum : null,
+        dateStr: inMonth && dd ? `${year}-${mm}-${dd}` : null,
+      });
+    }
+    weeks.push({
+      weekNumber: w + 1,
+      label: `Tuần ${w + 1}`,
+      slots,
+    });
+  }
+  return weeks;
+}
+
+/**
+ * Lấy chỉ số tuần theo lịch (1-based, T2 -> CN) của một ngày trong tháng.
+ */
+export function getCalendarWeekIndex(year: number, month: number, day: number): number {
+  const firstDow = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const firstOffset = firstDow === 0 ? 6 : firstDow - 1;
+  return Math.floor((firstOffset + day - 1) / 7) + 1;
+}

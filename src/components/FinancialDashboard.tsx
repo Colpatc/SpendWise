@@ -29,7 +29,12 @@ import {
 } from 'lucide-react';
 import type { PeriodFilter, Transaction } from '@/types/database';
 import { formatCompactVND, formatVND } from '@/lib/format';
-import { formatVNDateShort, getVNDateParts, getWeekOfMonth } from '@/lib/timezone';
+import {
+  formatVNDateShort,
+  getCalendarWeekIndex,
+  getCalendarWeeksOfMonth,
+  getVNDateParts,
+} from '@/lib/timezone';
 import { BudgetCard } from './BudgetCard';
 import { MonthDetailModal, type ChartBucketDetail, type DailyRange } from './MonthDetailModal';
 
@@ -118,7 +123,11 @@ export function FinancialDashboard({
           fullLabel: `Tháng ${m}/${selectedYear}`,
           detailTitle: `Chi tiết - Tháng ${m}/${selectedYear}`,
           showWeeklyChart: true,
+          monthContext: { year: selectedYear, month: m } as
+            | { year: number; month: number }
+            | undefined,
           dailyRange: undefined as DailyRange | undefined,
+          showSessionChart: false,
           amount: 0,
           transactions: [] as Transaction[],
         };
@@ -135,34 +144,33 @@ export function FinancialDashboard({
     }
 
     if (period === 'month') {
-      // 5 tuần của tháng đang chọn
+      // Chia tuần theo lịch thực tế (bắt đầu T2, kết thúc CN)
       const [yStr, mStr] = selectedMonth.split('-');
       const yNum = parseInt(yStr, 10);
       const mNum = parseInt(mStr, 10);
-      const daysInMonth = new Date(Date.UTC(yNum, mNum, 0)).getUTCDate();
       const monthLabel = `Tháng ${mNum}/${yStr}`;
-      const weeks = [1, 2, 3, 4, 5].map((w) => {
-        const startDay = (w - 1) * 7 + 1;
-        const endDay = w === 5 ? daysInMonth : Math.min(w * 7, daysInMonth);
-        return {
-          label: `Tuần ${w}`,
-          fullLabel: `Tuần ${w} (${monthLabel})`,
-          detailTitle: `Chi tiết - Tuần ${w} (${monthLabel})`,
-          showWeeklyChart: false,
-          dailyRange:
-            startDay <= daysInMonth
-              ? ({ year: yNum, month: mNum, startDay, endDay } as DailyRange)
-              : undefined,
-          amount: 0,
-          transactions: [] as Transaction[],
-        };
-      });
+      const calWeeks = getCalendarWeeksOfMonth(yNum, mNum);
+      const weeks = calWeeks.map((cw) => ({
+        label: cw.label,
+        fullLabel: `${cw.label} (${monthLabel})`,
+        detailTitle: `Chi tiết - ${cw.label} (${monthLabel})`,
+        showWeeklyChart: false,
+        monthContext: undefined as { year: number; month: number } | undefined,
+        dailyRange: { year: yNum, month: mNum, weekNumber: cw.weekNumber } as
+          | DailyRange
+          | undefined,
+        showSessionChart: false,
+        amount: 0,
+        transactions: [] as Transaction[],
+      }));
       for (const tx of periodTransactions) {
         if (tx.type !== 'expense') continue;
         const p = getVNDateParts(tx.transaction_date);
-        const idx = getWeekOfMonth(p.day) - 1;
-        weeks[idx].amount += tx.amount;
-        weeks[idx].transactions.push(tx);
+        const idx = getCalendarWeekIndex(yNum, mNum, p.day) - 1;
+        if (weeks[idx]) {
+          weeks[idx].amount += tx.amount;
+          weeks[idx].transactions.push(tx);
+        }
       }
       return weeks;
     }
@@ -175,7 +183,9 @@ export function FinancialDashboard({
         fullLabel: fullDayNames[idx],
         detailTitle: `Chi tiết - ${fullDayNames[idx]}`,
         showWeeklyChart: false,
+        monthContext: undefined as { year: number; month: number } | undefined,
         dailyRange: undefined as DailyRange | undefined,
+        showSessionChart: true,
         amount: 0,
         transactions: [] as Transaction[],
       }));
@@ -197,7 +207,9 @@ export function FinancialDashboard({
         fullLabel: '00:00 - 11:59',
         detailTitle: 'Chi tiết - Buổi Sáng (00:00 - 11:59)',
         showWeeklyChart: false,
+        monthContext: undefined as { year: number; month: number } | undefined,
         dailyRange: undefined as DailyRange | undefined,
+        showSessionChart: false,
         amount: 0,
         transactions: [] as Transaction[],
       },
@@ -206,7 +218,9 @@ export function FinancialDashboard({
         fullLabel: '12:00 - 17:59',
         detailTitle: 'Chi tiết - Buổi Chiều (12:00 - 17:59)',
         showWeeklyChart: false,
+        monthContext: undefined as { year: number; month: number } | undefined,
         dailyRange: undefined as DailyRange | undefined,
+        showSessionChart: false,
         amount: 0,
         transactions: [] as Transaction[],
       },
@@ -215,7 +229,9 @@ export function FinancialDashboard({
         fullLabel: '18:00 - 23:59',
         detailTitle: 'Chi tiết - Buổi Tối (18:00 - 23:59)',
         showWeeklyChart: false,
+        monthContext: undefined as { year: number; month: number } | undefined,
         dailyRange: undefined as DailyRange | undefined,
+        showSessionChart: false,
         amount: 0,
         transactions: [] as Transaction[],
       },
@@ -237,7 +253,9 @@ export function FinancialDashboard({
       title: target.detailTitle,
       transactions: target.transactions,
       showWeeklyChart: target.showWeeklyChart,
+      monthContext: target.monthContext,
       dailyRange: target.dailyRange,
+      showSessionChart: target.showSessionChart,
     });
   };
 
